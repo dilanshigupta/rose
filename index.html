@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day Nik ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* Falling Roses */
+.rose-fall{
+    position:fixed;
+    top:-50px;
+    font-size:24px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-50px) rotate(0deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Card */
+.card{
+    background:white;
+    padding:30px;
+    width:320px;
+    text-align:center;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.25);
+    z-index:10;
+}
+
+.rose{
+    font-size:60px;
+    animation:float 2s infinite ease-in-out;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0);}
+}
+
+h1{
+    color:#d6336c;
+    margin:10px 0;
+}
+
+p{
+    color:#555;
+}
+
+button{
+    background:#d6336c;
+    color:white;
+    border:none;
+    padding:12px 22px;
+    border-radius:25px;
+    cursor:pointer;
+    font-size:16px;
+    margin-top:15px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#a61e4d;
+}
+
+#message{
+    margin-top:20px;
+    font-size:16px;
+    color:#444;
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Falling roses will appear here -->
+
+<div class="card">
+    <div class="rose">🌹</div>
+    <h1>Happy Rose Day, Nik ❤️</h1>
+    <p>You make my life bloom every single day</p>
+
+    <button onclick="showMessage()">Tap for a surprise</button>
+
+    <div id="message">
+        <p>
+            Just like this rose,<br>
+            you fill my world with love 🌸<br>
+            Thank you for being *you*, Nik ❤️
+        </p>
+    </div>
+</div>
+
+<script>
+function showMessage(){
+    document.getElementById("message").style.display = "block";
+}
+
+/* Create falling roses */
+for(let i=0;i<25;i++){
+    let rose = document.createElement("div");
+    rose.className = "rose-fall";
+    rose.innerHTML = "🌹";
+    rose.style.left = Math.random() * 100 + "vw";
+    rose.style.animationDuration = (5 + Math.random() * 5) + "s";
+    rose.style.fontSize = (18 + Math.random() * 20) + "px";
+    document.body.appendChild(rose);
+}
+</script>
+
+</body>
+</html> 
